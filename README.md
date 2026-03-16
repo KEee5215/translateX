@@ -6,7 +6,6 @@
 
 一个基于Python的桌面悬浮翻译应用，使用百度翻译API提供快速便捷的翻译服务。
 
-![Screenshot](https://via.placeholder.com/800x400?text=Translation+App+Screenshot)
 
 ## 功能特点
 
