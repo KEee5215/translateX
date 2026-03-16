@@ -15,8 +15,6 @@ class FloatingTranslator:
         self.root.withdraw()  # 初始隐藏主窗口
         self.create_icon()
         self.create_interface()
-        self.hover_timer = None
-        self.is_hovered = False
         self.is_translating = False
     
     def create_icon(self):
@@ -28,7 +26,7 @@ class FloatingTranslator:
         # 创建系统托盘图标
         self.icon = Icon('百度翻译', image, '百度翻译', 
                       Menu(
-                          MenuItem('显示', self.show_interface),
+                          MenuItem('显示界面', self.show_interface),
                           MenuItem('退出', self.exit_app)
                       ))
         
@@ -76,11 +74,12 @@ class FloatingTranslator:
         # 初始隐藏
         self.window.withdraw()
         
-        # 绑定鼠标事件
-        self.window.bind('<Enter>', self.on_enter)
-        self.window.bind('<Leave>', self.on_leave)
+        # 绑定鼠标事件用于拖动
         self.window.bind('<Button-1>', self.start_drag)
         self.window.bind('<B1-Motion>', self.drag_window)
+        
+        # 启动后自动显示界面
+        self.root.after(100, self.show_interface)
     
     def show_interface(self):
         # 显示界面
@@ -90,23 +89,7 @@ class FloatingTranslator:
     
     def hide_interface(self):
         # 隐藏界面
-        if not self.is_translating:
-            self.window.withdraw()
-    
-    def on_enter(self, event):
-        # 鼠标进入事件
-        self.is_hovered = True
-    
-    def on_leave(self, event):
-        # 鼠标离开事件
-        self.is_hovered = False
-        # 延迟隐藏，以便用户有时间点击
-        threading.Thread(target=self.delayed_hide).start()
-    
-    def delayed_hide(self):
-        time.sleep(1)  # 1秒后隐藏
-        if not self.is_hovered and not self.is_translating:
-            self.root.after(0, self.hide_interface)
+        self.window.withdraw()
     
     def start_drag(self, event):
         # 开始拖动
